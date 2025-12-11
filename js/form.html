@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Registration Form</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+	<style>
+		i {
+			position: relative;
+			right: 25px;
+			cursor: pointer;
+		}
+	</style>
+</head>
+
+<body>
+<form>
+	Fullname <input type="text"><br><br>
+	Date of Birth <input type="date"><br><br> 
+	Mobile number <input type="tel"><br><br>
+	Email ID <input type="email"><br><br>
+
+	Password 
+	<input type="password" id="password">
+	<i class="bi bi-eye" id="eyeicon"></i>
+
+	<script>
+		$("#eyeicon").click(function () {
+			let valtype = $("#password").attr("type");
+
+			if (valtype === "password") {
+				$("#password").attr("type", "text");
+				$("#eyeicon").removeClass("bi-eye");
+				$("#eyeicon").addClass("bi-eye-slash");
+			} 
+			else {
+				$("#password").attr("type", "password");
+				$("#eyeicon").removeClass("bi-eye-slash");
+				$("#eyeicon").addClass("bi-eye");
+			}
+		});
+	</script>
+
+	<br><br>
+
+	Gender - Female <input type="radio" name="gender"> 
+	Male <input type="radio" name="gender"><br><br>
+
+	Address<br>
+	<textarea rows="5" cols="100"></textarea><br><br>
+
+	<button type="submit">Register</button>
+</form>
+</body>
+</html>

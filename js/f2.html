@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+
+	
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<form>
+	Email-
+	<input type="email" id="email" autocomplete="off"><br>
+	<p id="emailtext"></p>
+
+	<br>
+
+	Password-
+	<input type="password" id="password"><br>
+	<p id="pwdtext"></p>
+
+	<br>
+
+	<button type="button">Register</button>
+</form>
+
+<script>
+
+$(document).ready(function() {
+
+	$("#password").keyup(function() {
+
+		let pwddata = $("#password").val();
+
+		let pwdregex = /^(?=.[A-Z])(?=.[a-z])(?=.[0-9])(?=.[#?!@$%^&*-]).{8,}$/;
+
+		if (pwdregex.test(pwddata)) {
+			$("#pwdtext").html("<font color='green'>Validated</font>");
+		} else {
+			$("#pwdtext").html("<font color='red'>Invalid</font>");
+		}
+
+	});
+
+});
+
+</script>
+
+</body>
+</html>

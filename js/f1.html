@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show/Hide Password</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<h3>Show / Hide Password</h3>
+
+<input type="password" id="password" placeholder="Enter Password">
+<button id="pwdbtn">Show</button>
+
+<script>
+$("#pwdbtn").click(function(e){
+    e.preventDefault();
+
+    let type = $("#password").attr("type");
+
+    if(type === "password") {
+        $("#password").attr("type", "text");
+        $("#pwdbtn").text("Hide");
+    } else {
+        $("#password").attr("type", "password");
+        $("#pwdbtn").text("Show");
+    }
+});
+</script>
+
+</body>
+</html>
